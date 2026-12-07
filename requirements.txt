@@ -1,0 +1,22 @@
+# --- Захват аудио и VAD ---
+sounddevice>=0.4.6
+numpy>=1.24.0
+silero-vad>=5.0
+torch>=2.0.0
+torchaudio>=2.0.0
+
+# --- Распознавание речи (ASR) ---
+faster-whisper>=1.0.0
+
+# --- Перевод ---
+argostranslate>=1.9.0
+langdetect>=1.0.9
+
+# --- Интерфейс (GUI) ---
+PySide6>=6.5.0
+
+# --- Сеть (UPnP) ---
+miniupnpc>=2.2.5
+
+# --- Сборка приложения (опционально, для разработки) ---
+pyinstaller>=6.0.0
