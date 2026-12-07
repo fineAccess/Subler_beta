@@ -41,3 +41,77 @@ Pre-compiled binaries are not distributed in this repository. The application mu
 3. Install dependencies:
    ```bash
    pip install -r requirements.txt
+Run the build script:
+
+bash
+build.bat
+After the script finishes, an install.bat file will appear in the dist/Subler_beta folder. Run it to copy components to AppData and create a desktop shortcut.
+
+For detailed usage instructions, refer to the User Guide.
+
+Architecture
+audio_capture.py: Microphone capture and VAD.
+
+asr.py: Speech recognition module.
+
+translator.py: Translation module and UI localization.
+
+network.py: TCP/IP JSON network module.
+
+gui.py: PySide6 graphical interface.
+
+main.py: Orchestrator. Inter-thread communication is handled via a file buffer (speech_buffer.txt) to prevent UI freezes.
+
+<a name="русский"></a>
+
+Русский
+Десктопное приложение-оверлей для захвата, распознавания и перевода речи в реальном времени. Программа работает полностью офлайн, используя локальные нейросетевые модели, и позволяет выводить субтитры поверх других окон.
+
+Функционал
+Компонент	Технология	Описание
+Захват звука	Silero VAD	Запись с микрофона с детектором голосовой активности (отсекает тишину).
+Распознавание	faster-whisper	ASR на базе модели small с квантованием int8.
+Перевод	Argos Translate	Полностью офлайн-перевод. Поддержка RU, EN, ES.
+Интерфейс	PySide6	Настраиваемый прозрачный оверлей без рамок.
+Сеть	TCP/IP (JSON)	P2P-подключение для обмена текстом и переводами между пользователями.
+Важные ограничения
+Требования к ресурсам: Нейросетевые модели требуют значительного объема ОЗУ. Потребление памяти во время работы составляет около 1200 МБ. Процессор получает существенную нагрузку во время распознавания.
+
+Качество перевода: Перевод выполняется локальной моделью Argos. Возможны неточности, дословный перевод и ошибки в сложных конструкциях, сленге или специфических терминах.
+
+Сетевое подключение: Прямое подключение через интернет (через проброс портов UPnP) работает не во всех сетях из-за блокировок провайдеров или NAT. Для стабильного соединения с пользователем из другой сети настоятельно рекомендуется использовать сторонние VPN-решения (Radmin VPN, ZeroTier).
+
+Установка и сборка
+Готовые бинарные файлы не распространяются в репозитории. Программу необходимо собрать локально.
+
+Установите Python 3.10+.
+
+Клонируйте репозиторий и перейдите в папку проекта.
+
+Установите зависимости:
+
+bash
+pip install -r requirements.txt
+Запустите скрипт сборки:
+
+bash
+build.bat
+После завершения работы скрипта в папке dist/Subler_beta появится файл install.bat. Запустите его, чтобы скопировать программу в AppData и создать ярлык.
+
+Подробное руководство по использованию смотрите в User Guide.
+
+Архитектура проекта
+audio_capture.py: Захват аудио и VAD.
+
+asr.py: Модуль распознавания речи.
+
+translator.py: Модуль перевода и локализация.
+
+network.py: Сетевой модуль (TCP/IP, JSON).
+
+gui.py: Графический интерфейс на PySide6.
+
+main.py: Оркестратор. Передача данных между потоками реализована через файл-буфер.
+
+Лицензия
+Проект распространяется под лицензией MIT.
