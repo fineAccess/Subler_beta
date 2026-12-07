@@ -13,6 +13,13 @@
 <a name="english"></a>
 ## English
 
+### Quick Start
+1. Click the green **`Code`** button at the top of this page and select **`Download ZIP`**.
+2. Extract the downloaded archive to any folder on your computer.
+3. Open a terminal in the extracted folder and follow the [Installation and Build](#installation-and-build) instructions.
+
+---
+
 Desktop overlay application for real-time speech capture, recognition, and translation. The software operates entirely offline using local neural network models and displays subtitles on top of other windows.
 
 ### Features
@@ -65,6 +72,15 @@ main.py: Orchestrator. Inter-thread communication is handled via a file buffer (
 <a name="русский"></a>
 
 Русский
+
+Быстрый старт (Quick Start)
+Нажмите зеленую кнопку Code в верхней части этой страницы и выберите Download ZIP.
+
+Распакуйте скачанный архив в любую папку на вашем компьютере.
+
+Откройте терминал в распакованной папке и следуйте инструкциям в разделе Установка и сборка.
+
+
 Десктопное приложение-оверлей для захвата, распознавания и перевода речи в реальном времени. Программа работает полностью офлайн, используя локальные нейросетевые модели, и позволяет выводить субтитры поверх других окон.
 
 Функционал
@@ -84,19 +100,17 @@ main.py: Orchestrator. Inter-thread communication is handled via a file buffer (
 Установка и сборка
 Готовые бинарные файлы не распространяются в репозитории. Программу необходимо собрать локально.
 
-Установите Python 3.10+.
+1. Установите Python 3.10+.
 
-Клонируйте репозиторий и перейдите в папку проекта.
+2. Клонируйте репозиторий и перейдите в папку проекта.
 
-Установите зависимости:
-
-bash
+3. Установите зависимости:
 pip install -r requirements.txt
-Запустите скрипт сборки:
 
-bash
+4. Запустите скрипт сборки:
 build.bat
-После завершения работы скрипта в папке dist/Subler_beta появится файл install.bat. Запустите его, чтобы скопировать программу в AppData и создать ярлык.
+
+5. После завершения работы скрипта в папке dist/Subler_beta появится файл install.bat. Запустите его, чтобы скопировать программу в AppData и создать ярлык.
 
 Подробное руководство по использованию смотрите в User Guide.
 
